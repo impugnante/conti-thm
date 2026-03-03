@@ -32,32 +32,39 @@ Abaixo estão as mensagens de erro que o administrador do Exchange e os funcion�
   
 - Você pode encontrar o hash MD5 do ransomware?
  
- É **290C7DFB01E50CEA9E19DA81A781AF2C**:![](Imagens/6.png)
+ É **290C7DFB01E50CEA9E19DA81A781AF2C**:
+ ![](Imagens/6.png)
  
 - Qual arquivo foi salvo em vários locais de pasta?  
   
-  Foi o arquivo readme.txt:![](Imagens/7.png)
+  Foi o arquivo readme.txt:
+  ![](Imagens/7.png)
   
 - Qual foi o comando que o invasor usou para adicionar um novo usuário ao sistema comprometido?
   
-  Foi o comando: net user /add securityninja hardToHack123$![](Imagens/8.png)
+  Foi o comando: net user /add securityninja hardToHack123$
+  ![](Imagens/8.png)
   
 - O atacante migrou o processo para uma melhor persistência. Qual é a imagem de processo migrado (executável) e qual é a imagem original do processo (executável) quando o invasor entrou no sistema?
   
-  Filtrando por **index=* EventCode=8**, conseguimos obter os resultados: **C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe,C:\Windows\System32\wbem\unsecapp.exe**![](Imagens/9.png)
+  Filtrando por **index=* EventCode=8**, conseguimos obter os resultados: **C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe,C:\Windows\System32\wbem\unsecapp.exe**
+  ![](Imagens/9.png)
   
 - O atacante também recuperou os hashes do sistema. Qual é a imagem de processo usada para obter os hashes do sistema? 
   
-  No mesmo filtro, conseguimos descobrir pela TargetImage: **C:\Windows\System32\lsass.exe**![](Imagens/10.png)
+  No mesmo filtro, conseguimos descobrir pela TargetImage: **C:\Windows\System32\lsass.exe**
+  ![](Imagens/10.png)
   
 - Qual é o shell da web que o exploit implantou no sistema? 
   
-  Filtrando pelo IIS e método POST, conseguindo o resultado de alguns arquivos .aspx, removemos o default.aspx após avaliarmos que não teve mudanças no arquivos, e conseguimos achar um arquivo suspeito chamado: **i3gfPctK1c2x.aspx**![](Imagens/11.png)
+  Filtrando pelo IIS e método POST, conseguindo o resultado de alguns arquivos .aspx, removemos o default.aspx após avaliarmos que não teve mudanças no arquivos, e conseguimos achar um arquivo suspeito chamado: **i3gfPctK1c2x.aspx**
+  ![](Imagens/11.png)
   
 - Qual é a linha de comando que executou este shell da web?
   
   Filtramos então pela resposta anterior e observamos o **CommandLine** campo:
-  **attrib.exe -r \\\\win-aoqkg2as2q7.bellybear.local\C$\Program Files\Microsoft\Exchange Server\V15\FrontEnd\HttpProxy\owa\auth\i3gfPctK1c2x.aspx**![](Imagens/12.png)
+  **attrib.exe -r \\\\win-aoqkg2as2q7.bellybear.local\C$\Program Files\Microsoft\Exchange Server\V15\FrontEnd\HttpProxy\owa\auth\i3gfPctK1c2x.aspx**
+  ![](Imagens/12.png)
   
 - Que três CVEs essa exploração fez alavancagem? Forneça a resposta em ordem crescente.
   
